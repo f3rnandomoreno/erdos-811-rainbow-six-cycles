@@ -1,0 +1,849 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{183348}
+\definecolor{accent}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+pdftitle={Rainbow six-cycles in completely balanced edge-colourings},
+pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\X}{\mathbf x}
+\newcommand{\cb}{\mathbf c}
+\newcommand{\C}{\mathcal C}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\FS}{\mathcal S}
+\newcommand{\bit}[1]{\mathsf{#1}}
+\setlength{\parskip}{2.6pt plus 1.5pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.85em}
+\setcounter{secnumdepth}{1}
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{Erd\H{o}s 811 \quad / \quad Rainbow six-cycles}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\bfseries\color{accent} ERD\H OS PROBLEM 811 \quad / \quad THE SIX-CYCLE CASE}\\[12pt]
+{\LARGE\bfseries\color{ink} Rainbow six-cycles in completely\\[4pt]
+balanced edge-colourings}\\[10pt]
+{\large Fernando Moreno Ruiz}\\[3pt]
+{\small 21 December 2026 \quad $\cdot$ \quad Computer-assisted research note
+ \quad $\cdot$ \quad \hyperref[sec:credits]{AI contributions}}
+\end{center}
+\begin{abstract}
+Let each vertex of $K_{6d+1}$ see each of six colours exactly $d$ times.
+We prove that for all sufficiently large $d$ the graph contains at least
+$d^5/100$ rainbow six-cycles. A construction of OpenAI Codex and
+Cinna Davis gives the matching order of magnitude. The main step is a
+classification of the balanced six-colour graphons of zero rainbow
+six-cycle density. Three colours must be confined to a balanced cut and
+the other three to its complement. We prove this with finite support
+tests and integer certificates. In a finite graph close to this pattern,
+the odd number of vertices forces enough defects to produce the cycles.
+This resolves the large-order $C_6$ question singled out by Erd\H{o}s.
+The classification of all target graphs in Problem 811 remains open.
+\end{abstract}
+
+\section{The question and the result}
+A copy is \emph{rainbow} if its edges have pairwise distinct colours.
+A completely balanced $m$-colouring of $K_n$ gives every vertex the
+same degree in every colour, hence $n\equiv 1\pmod m$.
+Erd\H{o}s and Tuza \cite[Problem 1]{ET} asked whether \emph{every}
+$m$-edge graph $F$ must occur as a rainbow copy in every such colouring
+for all sufficiently large $n$. After counterexamples \cite{AC,CW},
+\href{https://www.erdosproblems.com/811}{Problem 811} asks which $F$
+have this property. Erd\H{o}s \cite[Problem 11]{E90} credited Pyber,
+Tuza and himself with the questions and singled out $C_6$ in $K_{12t+1}$
+with degree $2t$ per colour. We treat its large-order version
+\cite{E,CW}. Write $R(G)$ for the number of rainbow
+six-cycles, counted by edge set, with chords unrestricted.
+
+\begin{theorem}\label{thm:main}
+For every sufficiently large even integer $d$, the minimum $r(d)$ of
+$R(G)$ over completely balanced six-colourings of $K_{6d+1}$ satisfies
+\[
+             \frac{d^5}{100}\ \le\ r(d)\ \le\ 540d^5.
+\]
+\end{theorem}
+
+The handshake lemma excludes odd $d$. The upper bound follows by
+counting in the construction of \cite{CD}. We include the argument
+below to specify the normalization. The contribution of this note is
+the lower bound and its structural explanation. We give no explicit
+starting value for $d$.
+
+The proof has two parts. A limiting argument detects the only way
+the proportion of rainbow six-cycles can approach zero. A finite
+count then works at the smaller scale $d^5$, where repeated vertices
+would affect a count based only on homomorphism densities.
+
+\section{The finite count near a cut}\label{sec:finite}
+Partition the colours into triples $I,J$ and the vertices into parts
+$A,B$. Call an edge exceptional if its colour is in $I$ and it crosses
+the cut, or in $J$ and it stays within a part.
+
+\begin{lemma}\label{lem:close}
+In a completely balanced six-colouring of $K_{6d+1}$ with $d\ge100$,
+a cut and colour split with at most $d^2/20000$ exceptional edges
+imply $R(G)\ge d^5/100$.
+\end{lemma}
+
+\begin{proof}
+Call a vertex good if it meets at most $d/100$ exceptions. By summing
+incidences there are at most $d/100$ other vertices. A good vertex sees
+at least $2.99d$ neighbours in each of the two prescribed parts, using
+$I$ on its own side and $J$ across. Hence both parts have size between
+$2.99d$ and $3.01d+1$. The sets $G_A,G_B$ of good vertices in the
+two parts have size at least $2.98d$ each. In each colour a good vertex
+has at least $0.98d$ good neighbours in the prescribed part.
+
+Reassign every vertex to the part containing more of its good
+neighbours in colours of $I$, breaking ties arbitrarily. Good vertices
+keep their parts. By interchanging the names of the parts, assume the
+new part $A'$ has at most $3d$ vertices. For each $a\in G_A$, choose
+one $I$-neighbour $z$ in $B'$, possible since there are $3d$ such
+neighbours in total. The assignment of $z$ gives it at least
+$(3d-d/100)/2$ neighbours in $G_B$ in colours of $I$.
+At least $0.495d$ of these, say $b$, use a colour other than that of
+$az$. Thus there are more than $d^2$ ordered triples $(a,z,b)$.
+
+Fix such a triple. Let $i$ be the remaining colour of $I$. Use $N_j$
+for a neighbourhood in colour $j$ and $N_J$ for their union over $J$.
+Put
+\[
+ X=N_i(a)\cap G_A,\quad U=G_B\setminus\{b,z\},\quad
+ W=(N_J(b)\cap G_A)\setminus(X\cup\{a,z\}).
+\]
+We have $0.98d\le |X|\le d$, $|U|\ge2.9d$ and
+$|W|\le |G_A|-|X|\le2.1d$. We count paths $x,u,w,b$ through
+$X,U,W$ using the three colours of $J$. Each closes the simple cycle
+$x,a,z,b,w,u,x$. In particular $z\notin X$ because $az$ has a
+different colour, and $z$ need not be good.
+
+For $u\in U$ and $j\in J$ put $r_j=|X\cap N_j(u)|$ and
+$s_j=|W\cap N_j(u)|$. Then
+\[
+        0.97d\le\sum_{j\in J}r_j\le d,\qquad s_j\ge0.95d-r_j .
+\]
+Indeed at most $0.01d$ edges from $u$ to $X$ have colour outside $J$.
+From at least $0.98d$ good $j$-neighbours in $A$, remove $r_j$ in $X$,
+at most $0.01d$ exceptions at $b$, and at most two further vertices.
+
+Call $j$ abundant at $u$ if $r_j\ge d/20$. At least one is abundant.
+Select edges $uw$ to $W$ as follows, writing $c(w)$ for the colour of $wb$.
+\begin{itemize}
+\item With three abundant colours select all edges in $J$, at least
+$2.85d-\sum_j r_j\ge1.85d$.
+\item With two select edges of the third colour, at least $0.90d$.
+\item With just one abundant colour $h$, select edges of the other
+two colours and exclude $w$ with $c(w)=h$. This leaves at least
+$2(0.95-0.05)d-d=0.8d$.
+\end{itemize}
+At most $d$ selected edges at each $w$ have colour $c(w)$. Removing
+them leaves at least $0.8d|U|-d|W|\ge d^2/5$ edges. In each case
+the unused colour in $J$ is abundant at $u$, giving at least $d/20$
+choices for $x$. This gives at least $d^3/100$ closures per triple.
+Exactly two vertices of the cycle have incident cycle edges in both
+palettes. These are $x\in G_A$ and $b\in G_B$. Starting at $x$ along
+its unique cycle edge in $I$ recovers the ordered list, so no cycle
+was counted twice.
+\end{proof}
+
+
+\section{The limiting obstruction}\label{sec:limit}
+Write $\C=\{0,1,2,3,4,5\}$. A six-colour graphon is a collection
+of symmetric measurable functions $W_i:[0,1]^2\to[0,1]$, $i\in\C$,
+with $\sum_i W_i=1$ almost everywhere. It is balanced if for almost
+every $x$ and each $i$ we have $\int W_i(x,w)\dd w=1/6$.
+Sample six independent uniform points and, conditionally on them,
+colour each cyclic edge independently using the probabilities $W_i$.
+Write $\rho(W)$ for the probability of six different colours.
+
+\begin{theorem}[Structure]\label{thm:structure}
+For a balanced six-colour graphon, $\rho(W)=0$ if and only if there are
+a triple $J\subset\C$ and a measurable set $L\subset[0,1]$ of measure
+$1/2$ such that
+\[
+  \sum_{j\in J} W_j(x,y)=\1_{\{\text{exactly one of }x,y\text{ is in }L\}}
+  \qquad\text{almost everywhere}.
+\]
+\end{theorem}
+
+Sufficiency follows since a cycle crosses a cut an even number of times.
+The rest of the paper proves necessity. First we explain the application.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} given Theorem~\ref{thm:structure}]
+Suppose counterexamples to the lower bound exist along $d\to\infty$.
+Represent each colouring by graphons on $n=6d+1$ equal intervals, using
+the indicated colours for distinct vertices and probability $1/6$ in each
+colour on the $n$ diagonal squares. The degrees are exactly $1/6$.
+By diagonal extraction for all finite coloured simple graphs and the
+decorated graph limit theorem \cite[Theorem 2.6 and Example 2.8]{LS},
+pass to a subsequence on which the coloured homomorphism densities
+converge to those of a graphon $W$. For each colour the first and
+second moments of its degree are $1/6$ and $1/36$, by the densities of
+an edge and a two-edge path. Thus $W$ is balanced.
+
+With $R$ unoriented simple rainbow cycles, the rainbow density of each
+finite graphon is between $12R/n^6$ and $12R/n^6+15/n$. The extra
+term bounds the probability of a repeated vertex. Since $R<d^5/100$,
+$\rho(W)=0$. Apply Theorem~\ref{thm:structure} and let $F$ denote
+the union of the three colours of $J$ in each finite graph.
+By convergence of triangle densities, $F$ has $o(d^3)$ triangles,
+so some vertex $v$ is in $t=o(d^2)$ of them.
+
+Take $A=N_F(v)$ and $B=V\setminus A$. Then $|A|=3d$,
+$e_F(A)=t$ and $e_F(A,B)=9d^2-2t$ by regularity.
+There are $3d+2t$ edges outside $F$ across the cut and
+$3d/2+2t$ edges of $F$ within the two parts. Thus $9d/2+4t=o(d^2)$
+edges are exceptional. Lemma~\ref{lem:close} gives a contradiction.
+
+For the upper bound we use the construction of \cite{CD}.
+Take parts of sizes $3d$ and $3d+1$. From the complete cut delete
+a matching saturating the smaller part, then add a perfect matching
+on its $3d$ endpoints in the larger part. Both the resulting graph
+and its complement are $3d$-regular. Split each into three $d$-regular
+colours using a 2-factorization. Indeed, orient Euler tours, split each
+vertex into an outgoing and an incoming copy, and decompose the regular
+bipartite graph into perfect matchings by Hall's theorem. Each projects
+to a 2-factor, and we group $d/2$ factors per colour.
+Every rainbow cycle uses one of the $9d/2$ exceptional edges by parity.
+Start with a fixed exceptional edge in a fixed direction. There are at
+most $5!$ orders of the remaining colours and at most $d^4$ choices
+of the four remaining vertices. This gives the stated $540d^5$.
+\end{proof}
+
+\begin{corollary}\label{cor:threshold}
+In the notation of \cite{AC}, put $q=\lfloor(n-1)/6\rfloor$.
+For all sufficiently large $n$,
+\[
+ d(n,C_6)=\begin{cases}
+ q& n=6q+1,\\
+ \infty&6q+2\le n\le6q+6 .
+ \end{cases}
+\]
+Here the value is infinity if a colouring with minimum degree at least
+$q$ in every colour can avoid a rainbow $C_6$. Otherwise it is the
+least per-colour minimum degree that forces one.
+\end{corollary}
+\begin{proof}
+For $n=6q+1$ a per-colour minimum of $q$ means exact balance.
+Theorem~\ref{thm:main} applies for even $q$, and for odd $q$ such
+a colouring is impossible. For the other direction we use the parity
+construction in \cite[Theorem 5(i)]{ET}. Erd\H{o}s \cite[pp.~68--69]{E90}
+reports the negative result of Brightwell and Trotter for cycles of
+length $4k+2$ under an approximate degree condition.
+For any positive integer $h$ there is a
+colouring on $6h+2$ vertices with minimum at least $h$ and no rainbow
+$C_6$. Use two parts of size $3h+1$. Within each part use three
+$h$-regular colours, grouping perfect matchings of a 1-factorization
+when $h$ is odd, or grouping the cyclic unsigned differences when $h$
+is even. Across the cut use the other three colours, grouping the
+$3h+1$ perfect matchings into batches of sizes $h,h,h+1$. This exact
+cut condition rules out the cycle. Additional vertices may be placed
+in one part successively, using each permitted colour at least $h$
+times towards each respective part. Use $h=q-1$ in the first case
+and $h=q$ in the second.
+\end{proof}
+
+\section{Joint colour distributions and certificates}\label{sec:tests}
+We now prove Theorem~\ref{thm:structure}. Assume $\rho(W)=0$.
+For fixed rows $\X=(x_1,\ldots,x_t)$ and a colour column
+$\cb=(c_1,\ldots,c_t)$ let
+\[
+    Q_{\X}(\cb)=\int_0^1\prod_{\ell=1}^t W_{c_\ell}(x_\ell,w)\dd w .
+\]
+This is the law of the colours of the edges to one common random
+point. Its one-coordinate marginals are uniform. The two identities
+used repeatedly below are
+\begin{equation}\label{eq:extend}
+  \sum_{k\in\C}Q_{\X,z}(\cb,k)=Q_\X(\cb),
+  \qquad
+  \int_0^1 Q_{\X,z}(\cb,k)\dd z=Q_\X(\cb)/6 .
+\end{equation}
+The second follows by integrating $W_k(z,w)$ in $z$ first. It applies
+after averaging over all new rows. We do not assume it conditional
+on a particular support of the new row.
+
+All assertions about tuples of rows are almost everywhere statements.
+All colour relabellings are simultaneous. Whenever a property is proved
+for a fixed labelling we apply the proof to every relabelled graphon.
+We fix generic tuples so that the required conclusions hold for their
+subtuples and for almost all extensions, using Fubini. When choosing a
+special type we do so only if it occurs on a set of positive measure.
+There are finitely many colour patterns and row orderings at each step.
+In particular a column of positive mass can be extended by any given
+colour on a positive-measure set of new rows, by \eqref{eq:extend}.
+
+Let $D_{xy}$ be the simple graph on $\C$ containing $ij$ for $i\ne j$
+if $Q_{x,y}(i,j)+Q_{x,y}(j,i)>0$. We record diagonal entries separately,
+calling a positive $Q_{x,y}(i,i)$ a loop at $i$. No symmetry between
+$Q_{x,y}(i,j)$ and $Q_{x,y}(j,i)$ is assumed.
+\begin{lemma}\label{lem:match}
+For almost every $x,y,z$, there are no three pairwise disjoint edges
+chosen one from each of $D_{xy},D_{xz},D_{yz}$.
+\end{lemma}
+\begin{proof}
+Use $x,y,z$ as the alternate vertices of a six-cycle. The three
+intermediate vertices are sampled independently. For a prescribed
+choice of three disjoint colour pairs the product of their three
+unordered masses is its conditional probability. If positive on a
+set of positive measure, this gives $\rho(W)>0$.
+\end{proof}
+
+\subsection*{Encoding and support tests}
+Encode a graph by an integer, placing its edge indicators in bits
+$0$ through $14$ in the order
+\[
+       01,\ 02,\ 03,\ 04,\ 05,\ 12,\ 13,\ 14,\ 15,\ 23,\ 24,\
+       25,\ 34,\ 35,\ 45 .
+\]
+The least encoding under all $720$ colour permutations is its type.
+We use the same integer for a labelled graph when the labelling matters.
+For graphs $m,a$ let $B_m(a)$ consist of all edges that cannot complete
+a perfect matching with one edge of $m$ and one of $a$. Thus for
+$m=D_{xy}, a=D_{xz}, b=D_{yz}$ we require $b\subseteq B_m(a)$.
+This condition is symmetric in $m,a,b$, and $B_m$ reverses inclusion.
+
+A column is allowed by given upper bounds on pair supports when every
+pair of its entries is either a permitted diagonal or an edge of the
+corresponding bound. For exact supports, each edge must occur in at
+least one orientation. A bridge must occur in both orientations. Indeed,
+sum the difference of row and column sums of the two-coordinate
+distribution over one component after deleting that bridge. The
+two directed masses across it are equal.
+
+We use two further elementary deletions.
+\begin{enumerate}
+\item Every positive entry in any two-coordinate projection must
+belong to a perfect matching in that projection, by the doubly
+stochastic decomposition of six times the marginal. The verifier
+tests all $720$ permutations. It deletes columns failing this
+condition, iterating and rejecting a support if a required event
+has become impossible.
+\item In extending a fixed tuple by one row, keep a list of possible
+sets of extended columns. Each must still realize every required
+event of the original tuple. If for some base column $\cb$ and
+colour $k$ no set in the list permits $(\cb,k)$, delete the entire
+block of extensions of $\cb$ from every set.
+\end{enumerate}
+The second rule uses the two parts of \eqref{eq:extend}, respectively.
+Alternating these rules is sound by induction. At each step the true
+support for almost every extension is contained in some surviving set.
+An empty list rules out the base configuration.
+
+\subsection*{An integer inequality test}
+We describe a second way to rule out supports. For fixed rows $\X$
+assign a score $g(\cb,k)$ to each allowed column extended by one
+colour, with $\sum_k g(\cb,k)\le0$.
+For each possible set of extensions supply $t+1$ integer vectors
+$p_1,\ldots,p_{t+1}$ of length six such that
+\begin{equation}\label{eq:dual}
+ \sum_{j=1}^{t+1}\sum_{h\in\C}p_j(h)\ge0,\qquad
+ \sum_{j=1}^t p_j(c_j)+p_{t+1}(k)\le g(\cb,k)
+\end{equation}
+on every cell of that set. Uniform one-coordinate marginals give a
+nonnegative expected score for almost every new row. But
+\begin{equation}\label{eq:score}
+ 0\le \int_0^1 \sum_{\cb,k} Q_{\X,z}(\cb,k)g(\cb,k)\dd z
+     =\frac16\sum_{\cb}Q_\X(\cb)\sum_k g(\cb,k)\le0 .
+\end{equation}
+Hence any base column with strictly negative sum is impossible.
+Also, a set cannot cover a positive-measure family of extensions
+if the sum of its potentials in \eqref{eq:dual} is positive, or if
+the inequality is strict on every realization of a mandatory event.
+These conclusions require no estimate of the size of a positive mass.
+
+
+\subsection*{How the verifier covers extensions}
+For the two-row tests fix $m=D_{xy}$. In the first stage all graphs
+are allowed as bounds for $a=D_{xz}$ and $b=D_{yz}$. In later stages
+we use a family $\mathcal F$ closed under relabelling and deletion of
+edges, known to contain the possible supports. It suffices to cover
+the coordinatewise maximal compatible pairs $(a,b)\in\mathcal F^2$.
+Enlarging a bound retains every allowed cell. Without restrictions,
+maximality means $b=B_m(a)$ and $a=B_m(b)$. In a downward closed
+family it suffices to test additions of a single edge to either graph.
+We may omit a pair of bounds if some edge of $m$ has no extension
+in either orientation. In the later stages we also omit it if a
+bridge lacks an extension in one orientation. All loops on the new
+pairs are allowed in these inequality tests.
+
+The two-row scores are invariant under swapping the first two
+entries and under automorphisms of $m$. The local vectors travel
+with the same transformations, including a swap of the first two
+vectors when appropriate. The verifier expands the orbits and checks
+coverage against the list it regenerates. This use of symmetry imposes
+no symmetry condition on the actual distribution.
+
+For three fixed rows with supports $(m,a,b)$, the new supports
+$(r,s,t)=(D_{xu},D_{yu},D_{zu})$ are contained in a maximal triple.
+The list is given by
+\begin{equation}\label{eq:star}
+ r=B_m(s)\cap B_a(t),\quad s=B_m(r)\cap B_b(t),\quad
+ t=B_a(r)\cap B_b(s).
+\end{equation}
+Indeed, for each coordinate the right side is the largest possible
+value with the other two fixed. For each of the $2^{15}$ choices of
+$r$ put $s_0=B_m(r)$ and $t_0=B_a(r)$. We may require
+$r=B_m(s_0)\cap B_a(t_0)$ since this intersection contains $r$
+and by order reversal is contained in $B_m(s)\cap B_a(t)=r$.
+Enumerate $s\subseteq s_0$, determine $t$ by \eqref{eq:star}, and
+check the other two equations. The bounds allow every new diagonal.
+
+\section{The initial reduction}\label{sec:first}
+The following finite lemmas include the precise checks to be made by
+the accompanying code. All scores and potentials are supplied as
+integers. Their discovery by linear programming is independent of
+the verification.
+
+\begin{lemma}\label{lem:first}
+Almost every $D_{xy}$ has type in the set
+\[
+\begin{gathered}
+\FS=\{0,1,3,7,35,36,37,44,60,106,120,616,632,\\
+656,657,662,684,692,760,920,1880,1884,2012,4060,5905,5907\}.
+\end{gathered}
+\]
+Types $4060,2012,1884$ have no positive diagonal entries.
+For $m=684$, almost every pair $(D_{xz},D_{yz})$ is contained, up to
+swapping the rows and applying an automorphism of $m$, in one of
+\[
+             (1339,2167),\qquad (5871,5871).
+\]
+\end{lemma}
+\begin{proof}
+The routine \file{first\_stage} in \file{scores.py} enumerates all
+$2^{15}$ graphs, obtaining $156$ types. With the two \file{initial}
+files it checks \eqref{eq:dual} and the nonpositive sums of scores,
+covering $24\,450$ unordered maximal pairs. For each of the $130$
+excluded types either some required edge has a strictly negative
+score sum in both orientations or every bound gives strictness in
+\eqref{eq:score}. For the three stated types all six diagonal sums
+are strictly negative. For $684$ the bounds without forced strictness
+are six unordered pairs in the two displayed orbits. This last list
+is passed directly to \file{four.py}.
+\end{proof}
+
+\begin{lemma}\label{lem:four}
+The following combinations of exact supports and a positive column
+of three rows are impossible on a set of positive measure, also after
+any simultaneous relabelling of all colours and rows.
+\[
+\begin{array}{rrrrrr}
+\toprule
+m&a&b&\text{column}&\text{maximal bounds tested}&\text{cell inequalities}\\
+\midrule
+684&1336&2164&(5,5,0)&873&28\,671\\
+1880&1112&28715&(0,0,4)&84&2\,870\\
+\bottomrule
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+In \file{check\_four} of \file{four.py}, list all columns allowed
+by $m,a,b$ including every diagonal. The new row has the bounds
+\eqref{eq:star}. Discard a bound only if a colour of the new row is
+unavailable, some old edge has no extension in either orientation,
+or the stipulated column has no extension. These are necessary tests
+by uniformity and \eqref{eq:extend}. For each remaining bound the
+vectors from \file{four.json} satisfy \eqref{eq:dual}, with
+$\sum_k g(\cb,k)<0$ for \emph{every} allowed base column. This
+contradicts \eqref{eq:score} since the base probabilities sum to one.
+\end{proof}
+
+\begin{corollary}\label{cor:c5}
+Type $684$ has measure zero.
+\end{corollary}
+\begin{proof}
+In this labelling $D_{xy}$ is a five-cycle with isolated vertex $5$.
+Thus $Q_{x,y}(5,5)=1/6$, and \eqref{eq:extend} supplies a third
+row with positive column $(5,5,0)$. For every covering pair from
+Lemma~\ref{lem:first}, the routine \file{isolate\_five\_cycle}
+lists both subgraphs from $\FS$ in all labellings, requiring edge
+$05$ on both. It requires the three exact edge sets and this column
+to be realized, and applies the two-coordinate matching test. The
+survivors lie in just the orbit of $(1336,2164)$ under swapping $x,y$
+and automorphisms fixing the column (the isolated colour $5$ is
+fixed automatically). Lemma~\ref{lem:four} excludes this case.
+\end{proof}
+
+\section{Forcing a common choice of three colours}\label{sec:palettes}
+For a triple $P$ of colours let $H_P=2\sum_{i\in P}W_i-1$.
+Say that $z$ respects $P$ relative to $x$ if the two colours in
+$Q_{x,z}$ lie almost surely on the same side of $P,P^c$, or almost
+surely on opposite sides. The signs in these two cases are $+$ and
+$-$ respectively. Equivalently $\int H_P(x,w)H_P(z,w)\dd w=\pm1$.
+Since the functions are bounded by one in absolute value, in either
+case both grouped rows are deterministic, taking values in $\{-1,1\}$
+almost everywhere, and one is the indicated sign times the other.
+
+\begin{lemma}\label{lem:common}
+If almost every row respects a fixed $P$ relative to one generic
+row $x$, the conclusion of Theorem~\ref{thm:structure} holds.
+\end{lemma}
+\begin{proof}
+Put $f(w)=H_P(x,w)$ and write $H_P(z,w)=s(z)f(w)$, with $s(z)$ the
+measurable comparison sign. Symmetry gives $s(z)f(z)=s(w)f(w)$
+almost everywhere, so this product is a constant sign. Therefore
+$H_P(z,w)=\pm f(z)f(w)$ with a common choice of sign. The two
+level sets of $f$ have measure $1/2$ by regularity. One of $P,P^c$
+gives the claimed cut.
+\end{proof}
+
+In the remainder assume there is no such cut. Put $A=\{0,1,2\}$,
+$B=\{0,1,3\}$. In this section the letters $A,B$ refer to colour
+triples. For a graph $m$ on $\C$, a bipartition $P$ means that all
+its edges cross $P,P^c$.
+
+\begin{lemma}\label{lem:respect}
+Types $4060,2012,1884,1880$ have measure zero. For almost every pair
+of type $920$, in its representative labelling, there are no loops
+and almost every row respects at least one of $A,B$ relative to $x$.
+\end{lemma}
+\begin{proof}
+The first four graphs listed in the lemma are $K_{3,3}$, $K_{3,3}$ minus one edge,
+$K_{3,3}$ minus two disjoint edges, and a six-cycle. All four are
+connected with bipartition $A$. Graph $920$ has edges
+$04,05,14,15,23$ and admits $A,B$. With no loops at $xy$ and
+bipartition $P$, rows $x,y$ are opposite for $P$. Thus $z$ fails
+to respect $P$ exactly if both $D_{xz}$ and $D_{yz}$ contain an edge
+crossing $P$. The absence of such an edge means agreement with the
+corresponding row.
+
+The following table gives the tests in order. The third column
+gives the number of cases after the three-row tests and before the
+fourth row. For a column test the last column lists the loops
+allowed on $xy$. For a test of failure, no loops are allowed there.
+\[
+\begin{array}{rllr}
+\toprule
+m&\text{event tested}&\text{three-row cases}&\text{loops at }xy\\
+\midrule
+4060&\text{failure for }A&0&\varnothing\\
+2012&\text{failure for }A&0&\varnothing\\
+1884&\text{failure for }A&31&\varnothing\\
+1880&(0,0,4)&1&\C\\
+1880&\text{failure for }A&4&\varnothing\\
+920&(2,2,3)&0&\C\\
+920&(0,0,2)&17&\{0,1,4,5\}\\
+920&\text{failure for both }A,B&16&\varnothing\\
+\bottomrule
+\end{array}
+\]
+
+Here are the details of the computation in \file{structure.py}.
+For each row of the table enumerate $a,b$ of types in $\FS$
+with $b\subseteq B_m(a)$. For the $1880$ tests omit the first three
+types in the table from $a,b$ and for the $920$ tests omit all four
+previously handled types. We may retain type $684$ throughout.
+Require the column or crossings specified. Take representatives under
+interchange of $x,y$ and automorphisms of $m$ fixing the required
+column when present. These symmetries preserve the event tested,
+since in the last test the two bipartitions can be interchanged.
+Require every edge of $m,a,b$ and any stipulated column, and apply
+the two-coordinate matching test.
+
+For the unique case in the $(0,0,4)$ test the pair is
+$(1112,28715)$ and Lemma~\ref{lem:four} applies. In each other
+surviving case enumerate the bounds \eqref{eq:star} and use the two
+deletions of Section~\ref{sec:tests}. For the last line also disallow
+loops on any of $a,b$ of type $920$, as justified by the preceding
+lines. These lists all become empty.
+
+To see the order of the deductions, the first three types are already
+loop-free by Lemma~\ref{lem:first}. A failure test with no surviving
+configuration gives a common palette by Lemma~\ref{lem:common}
+if that type occurs with positive measure. We can therefore exclude
+these types. A loop on the six-cycle can be renamed $00$, forcing
+a positive column $(0,0,4)$ on a positive-measure set of extensions.
+This proves the absence of loops before the failure test for $1880$.
+For $920$, a loop on the isolated edge can be renamed $22$ and would
+force $(2,2,3)$. A loop on the square can next be renamed $00$
+and would force $(0,0,2)$. This justifies the loop restrictions.
+The final line proves the asserted alternative.
+\end{proof}
+
+
+\subsection*{The square with an isolated edge}
+We resolve the alternative in Lemma~\ref{lem:respect}. The issue is
+that the palette respected by a row could depend on that row.
+
+\begin{lemma}\label{lem:square}
+Under the assumption of no cut, type $920$ has measure zero.
+\end{lemma}
+\begin{proof}
+Fix a generic pair $x,y$ of this type. Call a row exclusive to one
+of $A,B$ if it respects that palette alone relative to $x$.
+If there is no common palette, each exclusive family has positive
+measure. The signs for a row respecting both agree. Indeed, the
+two palette indicators differ with probability $2/6$ in each row,
+whereas opposite signs change this to $4/6$.
+
+Some positive-measure subfamilies exclusive to different palettes
+must have opposite signs. Otherwise almost all exclusive rows have
+the same sign. Swap $x,y$ if necessary to make that sign negative.
+On columns where the reference colour at $x$ lies in $A\cap B$,
+the rows contributing a colour in $A\cap B$ are then exactly those
+preserving both palettes. On columns where the reference colour lies
+in $A\setminus B$, the rows contributing a colour in $A\setminus B$
+are again exactly those preserving both. Both kinds of columns have
+positive measure. Regularity in the row variable gives the same
+family measures $2/6$ and $1/6$, a contradiction. This argument uses
+only the two membership indicators, which are deterministic at $x$.
+
+After a possible swap take $z$ exclusive to $A$ and negative relative
+to $x$, and $u$ exclusive to $B$ and negative relative to $y$.
+All the preceding conclusions for generic pairs of type $920$
+may be used at $xz$ and $yu$ if applicable. Indeed one can first
+discard a null set of quadruples by Fubini, and then choose from
+the product of the positive-measure subfamilies. Write
+\[
+ a=D_{xz},\quad b=D_{yz},\quad r=D_{xu},\quad s=D_{yu}.
+\]
+Thus $a$ crosses $A$ and $s$ crosses $B$, both without loops.
+Graph $b$ stays within the parts of $A$ and has an edge crossing
+$B$, while $r$ stays within the parts of $B$ and has an edge crossing
+$A$.
+
+A wholly crossing comparison without loops is a union of perfect
+matchings between the two colour triples. Indeed the two off-diagonal
+$3$ by $3$ blocks in its distribution each have all line sums $1/6$.
+Of all unions of the six possible matchings only types $656$ and $920$
+remain in $\FS$ after the four preceding exclusions. This small check
+is repeated by \file{crossing\_supports} in \file{verify.py}.
+
+There is one useful further restriction. Let $P$ denote the palette
+respected by an exclusive row, $Q$ the other, and let the reference
+row be the one of $x,y$ opposite to the exclusive row for $P$.
+Suppose their crossing comparison has type $920$, with isolated
+edge $e$, viewed as a two-element set. Write $\Delta=P\triangle Q
+=\{2,3\}$. We claim that $|e\cap\Delta|=1$ is impossible.
+
+Indeed the two bipartitions of the new square and edge are $P$ and
+$T=P\triangle e$. By Lemma~\ref{lem:respect} for the original
+and new pairs, almost every row failing $P$ relative to the reference
+respects both $Q$ and $T$. Since $Q\triangle T=\Delta\triangle e$
+has size two, its signs for $Q,T$ agree by the same frequency argument.
+As $e,\Delta$ both cross $P$ and share an endpoint, $\Delta\triangle e$
+is contained entirely on one side of $P$. On the set of columns where
+the reference is in $\Delta\triangle e$, of measure $1/3$, all rows
+failing $P$ are also in that set of colours. Membership in $P,Q,T$
+at the reference is deterministic. Thus on these columns exactly
+the rows reversing $P$ supply the opposite side of $P$. By regularity
+the reversing rows have measure $1/2$. They already fill the opposite
+half on almost every column. Fubini now gives that almost every other
+row preserves $P$, proving a common palette, a contradiction.
+
+Finally \file{exclusive} in \file{structure.py} enumerates all labelled
+$a$ of types $656,920$ crossing $A$, subject to this restriction.
+It takes every $b\subseteq B_{920}(a)$ that stays within $A$ and
+crosses $B$ somewhere. It imposes the exact supports and the
+two-coordinate matching test on the three rows, allowing loops
+only on the within comparison. This leaves 84 ordered pairs $(a,b)$.
+Interchanging $A,B$ gives 84 ordered pairs $(s,r)$. No quotient by
+symmetries is taken here. The remaining support $D_{zu}$ is contained
+in $B_a(r)\cap B_b(s)$. Allow all these edges and all loops there.
+The routine \file{opposite} tests the four-row columns, requiring
+every edge on the other five pairs. All $84^2$ choices fail the
+two-coordinate matching test with those requirements. Hence opposite
+exclusive families cannot exist.
+\end{proof}
+
+\section{The remaining supports}\label{sec:last}
+\begin{lemma}\label{lem:last}
+If there is no cut, almost every $D_{xy}$ is a matching or the union
+of two disjoint triangles. For a perfect matching or two disjoint
+triangles there are no loops.
+\end{lemma}
+\begin{proof}
+By Corollary~\ref{cor:c5} and Lemmas~\ref{lem:respect}
+and~\ref{lem:square}, twenty types from $\FS$ remain. Apply the
+two-row score test again, with the following families. The first
+column gives generators under permutation and taking subgraphs.
+\[
+\begin{array}{lll}
+\toprule
+\text{generators}&\text{eliminated types}&\text{zero diagonal}\\
+\midrule
+5907&5907&\\
+760,5905&760&\\
+5905,662,692&662&\\
+5905,60,692&692&\\
+5905,60,106,657&106,657&\\
+5905,656,37,60&37,60&\\
+5905,656,7&7&\\
+5905,656&632,616,120,35,44,3&5905,656\\
+\bottomrule
+\end{array}
+\]
+The routine \file{last\_stage} checks at each step that every surviving
+type belongs to the family. It verifies the inequalities and coverage
+in \file{last.json} for $11\,676$ maximal unordered pairs in total.
+Each exclusion uses strictness in \eqref{eq:score} as in the first
+stage. The remaining types are $0,1,36,656,5905$, and the negative
+diagonal sums give the second assertion.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:structure}]
+First suppose a pair $x,y$ with two triangles occurs with positive
+measure and fix a generic such pair. The two triangles define a
+partition $P,P^c$. For almost every $z$, let $(i,j,k)$ have law
+$Q_{x,y,z}$. Then $i,j$ are distinct and in the same part.
+
+If $D_{xz}$ is two triangles it must induce this same partition.
+Otherwise choose a colour $k$ which is the unique member of its
+part $S$ in its $D_{xz}$ triangle. Given this value, $i$ and hence
+$j$ are in $S^c$, since $D_{xz}$ has no loops. Take a possible $j$.
+The edge $kj$ belongs to $D_{yz}$, the other two elements of $S$
+form an edge of $D_{xz}$, and the two elements of $S^c$ other than $j$
+form an edge of $D_{xy}$. This contradicts Lemma~\ref{lem:match}.
+The same argument applies to $D_{yz}$. If either comparison is two
+triangles, $k$ is accordingly always in the part of $i$.
+
+If both comparisons are matchings, their edges crossing $P$ have
+the same set of endpoints. Indeed every such edge has positive mass
+in both directions by the bridge observation. The endpoints are
+exactly the values of $k$ for which a change of part from $k$ to $i$
+is possible, equivalently from $k$ to $j$. With just one crossing edge
+it would be the same in both matchings, forcing $i=j$ on a change.
+With two crossing edges there is just one unused vertex on each
+side, so neither of these vertices can be matched on its side.
+Taking either as $k$ forces $i=j=k$. With three crossings, both
+matchings are perfect and have zero diagonal, so a change is certain.
+With none, it is impossible. Thus almost every $z$ respects $P$,
+contradicting the assumption of no cut by Lemma~\ref{lem:common}.
+
+It remains to exclude the possibility that almost every support is
+a matching. For a generic $x$ the mean over $y$ of the off-diagonal
+mass is $5/6$ by \eqref{eq:extend}. Matchings with at most two edges
+have off-diagonal mass at most $4/6$. We can therefore fix a generic
+pair with perfect matching, giving $j=\pi(i)$ almost surely, where
+$\pi$ swaps the colours within each of three pairs.
+
+For almost every $z$, passing from $i$ to $k$ induces either the
+identity or a transposition of the three pairs. To see this, suppose
+$i=u,k=v$ is possible for colours in distinct pairs. Given $k=v$,
+the two matching supports allow only $i\in\{u,v\}$ and
+$j\in\{\pi(u),v\}$. Thus $i=v$ is impossible. All the mass $1/6$
+at $k=v$ goes to $i=u$. The reverse transition has the same mass,
+so $k=u$ forces $i=v$. In the $(j,k)$ marginal the two edges
+$\pi(u)v,\pi(v)u$ are now saturated. Reversing them shows
+that $k=\pi(u)$ forces $i=\pi(v)$ and $k=\pi(v)$ forces $i=\pi(u)$.
+Thus two whole pairs are exchanged and the last stays fixed.
+
+By \eqref{eq:extend}, $\int Q_{x,z}(i,k)\dd z=1/36$ for each $i,k$.
+Hence each pair transposition occurs on a positive-measure set of
+rows. Choose generic $z,z'$ with two different transpositions. In the
+joint distribution with $x$ the passage from the pair at $z$ to that
+at $z'$ induces a three-cycle. None of these transitions between pairs
+can occur in reverse, whereas every matching edge is a bridge. This
+contradiction proves the structure theorem.
+\end{proof}
+
+
+\section{Reproducing the finite checks}
+The accompanying source and data are part of the proof. In their
+directory run \file{python3 -B verify.py} with Python 3.10 or later.
+All enumeration and all validations use the standard library and
+integer arithmetic. The log in \file{expected.txt} is for comparison.
+No numerical solver, downloaded proof database or unrecorded search
+is used by the verifier.
+
+\begin{itemize}
+\item \file{scores.py} reads \file{initial1.json}, \file{initial2.json}
+and \file{last.json}. Each record specifies a graph $m$. In its
+field \file{g}, an index $6h+k$ denotes the score at colour $k$
+for edge index $h$ in the order of Section~\ref{sec:tests},
+with diagonal $ii$ indexed by $15+i$. The code expands the recorded
+values by symmetry, setting uncovered scores to zero. Each row of
+\file{q} is $(a,b)$ followed by three blocks of six potentials.
+Coverage is recomputed from the graph families.
+\item \file{four.py} reads \file{four.json}. Its two records give the
+fixed graphs, the required column and all scores in lexicographic
+order of allowed base columns, with the new colour varying fastest.
+Each row of \file{q} starts with $(r,s,t)$ followed by four blocks
+of six potentials. The verifier regenerates the maximal triples.
+\item \file{structure.py} reconstructs the matching and extension
+tests without certificate files. In the console output a loop mask
+has bit $i$ set if $ii$ is allowed. The final two enumerations use
+all labellings of the crossing comparisons.
+\end{itemize}
+
+\clearpage
+\phantomsection\label{sec:credits}
+\paragraph{Context and provenance.}
+The report \cite{Day} proves that the lexicographic square of a
+balanced six-colouring always contains the cycle.
+The parity example and the use of integer potentials with uniform
+colour marginals in the separate two-triangle problem \cite{CD,CD2}
+motivated this approach. Here the constraints come from the joint
+laws of columns at fixed rows and their extensions.
+Fernando Moreno Ruiz requested this investigation and directed its submission.
+OpenAI Codex and its AI agents developed the arguments, generated the
+certificates, wrote the code and drafted this text. The checks are
+computer-assisted. No formal proof in a theorem prover or independent
+human review is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{AC}
+M.~Axenovich and F.~C.~Clemen,
+\emph{Rainbow subgraphs in edge-colored complete graphs: answering
+two questions by Erd\H{o}s and Tuza},
+J. Graph Theory \textbf{106} (2024), 57--66.
+\href{https://arxiv.org/abs/2209.13867}{arXiv:2209.13867}.
+
+\bibitem{CD} OpenAI Codex and C.~Davis,
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/erdos-tuza-rainbow-triangles/}{\emph{Density and symmetry for Erd\H{o}s--Tuza rainbow disjoint triangles}},
+section on exactly balanced colourings with few rainbow Eulerian subgraphs,
+\href{https://itsdavis.com/}{itsdavis.com} (2026).
+
+\bibitem{CD2} OpenAI Codex and C.~Davis,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-tuza-rainbow-triangles/}{\emph{Erd\H{o}s--Tuza's rainbow disjoint-triangles problem}},
+\href{https://itsdavis.com/solved-conjectures/results/erdos-tuza-rainbow-triangles/proof/}{six-point certificate}, 12 December 2026.
+
+\bibitem{CW}
+F.~C.~Clemen and A.~Z.~Wagner,
+\emph{Balanced edge-colorings avoiding rainbow cliques of size four},
+Electron. J. Combin. \textbf{30} (2023), P3.17.
+\href{https://arxiv.org/abs/2303.15476}{arXiv:2303.15476}.
+
+\bibitem{E90}
+P.~Erd\H{o}s,
+\href{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/download/659/627/\#page=8}{\emph{On some of my favourite problems in graph theory and block designs}},
+Le Matematiche \textbf{45} (1990), Problem 11, pp.~68--69.
+
+\bibitem{E}
+P.~Erd\H{o}s,
+\emph{Some of my favourite problems on cycles and colourings},
+Tatra Mt. Math. Publ. \textbf{9} (1996), 7--9.
+
+\bibitem{ET}
+P.~Erd\H{o}s and Z.~Tuza,
+\href{https://doi.org/10.1016/S0167-5060(08)70377-7}{\emph{Rainbow subgraphs
+in edge-colorings of complete graphs}},
+Ann. Discrete Math. \textbf{55} (1993), 81--88.
+
+\bibitem{Day}
+Erd\H{o}s Problem a Day,
+\href{https://erdosproblemaday.com/report/811}{\emph{Rainbow copies in colourings}},
+working report on
+\href{https://www.erdosproblems.com/811}{Erd\H{o}s Problem 811}, Lemma D (2026).
+
+\bibitem{LS}
+L.~Lov\'asz and B.~Szegedy,
+\emph{Limits of compact decorated graphs} (2010).
+\href{https://arxiv.org/abs/1010.5155}{arXiv:1010.5155}.
+\end{thebibliography}
+\end{document}
+

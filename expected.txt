@@ -1,0 +1,16 @@
+First stage: 156 classes, 24450 maximal pairs, 26 classes left.
+C5: 6 cover pairs, one orbit after column tests.
+Four rows (684, 1336, 2164): 873 maximal stars, 28671 inequalities.
+Four rows (1880, 1112, 28715): 84 maximal stars, 2870 inequalities.
+Stage 4060 0 None (4060,) 0
+Stage 2012 0 None (4060,) 0
+Stage 1884 0 None (4060,) 31
+Stage 1880 63 (0, 0, 4) () 1
+Forward to fourth-vertex lemma [(1112, 28715)]
+Stage 1880 0 None (4060,) 4
+Stage 920 63 (2, 2, 3) () 0
+Stage 920 51 (0, 0, 2) () 17
+Stage 920 0 None (4060, 13242) 16
+Exclusive triples in opposite orientations 84 84
+Final stages: 11676 maximal pairs, surviving masks [0, 1, 36, 656, 5905].
+All finite checks passed.
