@@ -1,0 +1,177 @@
+\section{Counting cycles near a cut}\label{sec:finite}
+Partition the colours into triples $I,J$ and the vertices into parts
+$A,B$. An edge is \emph{exceptional} if its colour is in $I$ and it
+crosses the cut, or in $J$ and it stays within a part. All other
+edges are \emph{ordinary}. The parts and triples may depend on $d$.
+
+\begin{lemma}\label{lem:close}
+Along any sequence of completely balanced six-colourings of $K_{6d+1}$
+with $d\to\infty$ admitting cuts and colour splits with $o(d^2)$
+exceptions,
+\[
+                     R(G)\ \ge\ (9-\tfrac32\sqrt{10}-o(1))d^5 .
+\]
+\end{lemma}
+
+\begin{proof}
+We will use both kinds of exceptional edge. Each cycle counted has
+just one such edge, in the middle of a run of three edges from one
+palette. The other three edges use the other palette.
+
+\subsection*{How many exceptions have two typical ends?}
+Keep $I,J$ fixed and minimize the number $E$ of exceptions over cuts.
+Write $|A|=s=3d-k$, $|B|=t=3d+1+k$, where $k\ge0$. At a vertex $v$
+let $C_v$ count exceptional $I$-edges and $H_v$ exceptional $J$-edges.
+Since a vertex sees $3d$ edges in $I$,
+\begin{equation}\label{eq:imbalance}
+ C_v-H_v=3d-(|\text{part of }v|-1)=
+ \begin{cases}1+k&v\in A,\\ -k&v\in B.\end{cases}
+\end{equation}
+Moving a vertex toggles all $6d$ incidences, so $C_v+H_v\le 3d$.
+Summing absolute differences gives $2E\ge kt$, hence $k=o(d)$ and
+both counts at every vertex are at most $(3/2+o(1))d$.
+
+Write $C,H$ for the two numbers of exceptional edges. Thus $E=C+H$.
+Summing \eqref{eq:imbalance} over $A$ and then over all vertices gives
+\[
+ C\ge (1+k)s,\qquad
+ C-H=\tfrac12((1+k)s-kt)=3d/2-k(k+1).
+\]
+In particular
+\begin{equation}\label{eq:minexceptions}
+ E=2C-(C-H)\ge 9d/2+k(6d-1-k)\ge 9d/2 .
+\end{equation}
+
+Set $\eta=(E/d^2)^{1/4}$. Call $v$ typical if $C_v+H_v\le\eta d$.
+The number $D$ of other vertices is at most $2E/(\eta d)=o(d)$,
+and $D^2\le4\eta^2 E=o(E)$. Subscripts $0,1,2$ on $C,H,E$ record
+the number of atypical ends. Hence $E_2=o(E)$. Summing
+\eqref{eq:imbalance} over atypical vertices shows
+\[
+ |C_1-H_1|\le(k+1)D+2E_2=o(E)
+\]
+since $k+1=O(E/d)$. As $k(k+1)=o(E)$ too, we have
+\begin{equation}\label{eq:typical}
+           E_0\ge C_0-H_0=3d/2+o(E).
+\end{equation}
+This controls concentration of the exceptions at a few vertices.
+
+\subsection*{Fixing the middle edge}
+Orient each exception with at least one typical end once and for all,
+as $xy$ with $x$ typical. Let $c$ be its colour, $P$ its palette and
+$Q$ the other palette. For each of the two orders $(\alpha,\beta)$
+of $P\setminus\{c\}$, take
+\[
+ U=\{u\text{ typical}:xu\text{ ordinary of colour }\alpha\},\qquad
+ W=\{v\text{ typical}:yv\text{ ordinary of colour }\beta\}.
+\]
+Write $a=|U|/d=1-o(1)$ and $b=|W|/d\in[0,1]$. If $P=I$ then
+$U,W$ are in opposite parts and $Q$ crosses. If $P=J$ then $U,W$ are
+in the same part and $Q$ stays inside. In either case ordinary
+$Q$-walks $u,p,q,v$ from $U$ to $W$ have $p$ in the part of $W$
+and $q$ in the part of $U$. In the second case the two parts in
+this description coincide, and we use ordered walks throughout.
+
+Let $T$ count these walks with three distinct colours and $M$ those
+with all three colours equal. The cancellation in
+\cite[Lemma~3.3]{Fraser} gives
+\begin{equation}\label{eq:cancel}
+                         T\ge 2M-o(d^4).
+\end{equation}
+Indeed, for each $u,v$ there are at least $(3d-\eta d)^2$ ways to
+choose the two outside edges. At most $2E+6d+1$ choices fail to
+give an ordinary middle edge, including $p=q$. Thus there are
+at least $9d^2|U||W|-o(d^4)$ walks. Each equality of two colours
+holds on at most $3d^2|U||W|$ walks. For adjacent edges start
+from the corresponding end, with at most $3d$ choices and then $d$.
+For the two outer edges fix the common colour, with at most $d$
+choices at each end. Inclusion--exclusion gives \eqref{eq:cancel}.
+
+Discard walks for which $x,u,p,q,v,y$ are not distinct. Each of the
+finitely many possible collisions costs at most $(6d+1)^3$ choices,
+since $x,y$ are distinct and fixed. Each remaining walk counted by
+$T$ gives the cycle $x,u,p,q,v,y,x$. Its only exception recovers
+$xy$, its prescribed orientation recovers $x,y$, and the other
+five edges then recover the walk and the order $(\alpha,\beta)$.
+This also covers $U\cap W\ne\varnothing$.
+
+\subsection*{A spectral bound for monochromatic walks}
+Let $L,R$ be the prescribed parts for $U,W$ respectively, even if
+$W$ is empty. They can coincide.
+Write $u=\1_U\in\R^L$ and $v=\1_W\in\R^R$. For $j\in Q$ let
+$T_j$ be the $L$-by-$R$ matrix with entry $1/d$ on ordinary edges of
+colour $j$ and zero elsewhere. In this notation
+\[
+ M/d^3=\sum_{j\in Q}u^{\mathsf T}T_jT_j^{\mathsf T}T_jv .
+\]
+Each $T_j$ is a contraction for the Euclidean norm, since its row and
+column sums are at most one (apply Cauchy--Schwarz in each row).
+Write $e,f$ for the all-ones vectors on $L,R$. Two useful estimates are
+\begin{align*}
+ \left\|\sum_jT_j-ef^{\mathsf T}/d\right\|_{\rm op}
+   &\le \sqrt{2E+6d+1}/d=o(1),\\
+ \|T_jf-e\|_2^2,\quad \|T_j^{\mathsf T}e-f\|_2^2
+   &\le 2E/d=o(d).
+\end{align*}
+For the first, the only missing entries are exceptions and possible
+diagonal entries. Use the Frobenius norm. For the second, each
+normalised deficit is in $[0,1]$ and their sum on either side is at
+most $2E/d$ by exact balance. All estimates include atypical vertices.
+
+Put $X=u-(|U|/|L|)e$ and $Y=v-(|W|/|R|)f$. Any alternating product
+$T_jT_j^{\mathsf T}T_j$ sends $f$ to $e+o(\sqrt d)$ in norm by the
+triangle inequality and contraction. Its transpose does the reverse.
+Thus the mixed terms of the expansion contribute $o(d)$ by centring.
+The constant terms together contribute $3|U||W|/|R|+o(d)=abd+o(d)$.
+Moreover $\sum_j X^{\mathsf T}T_jY=o(d)$ by the first estimate.
+
+For a contraction $T$, singular value decomposition gives
+\[
+ \left\|TT^{\mathsf T}T-\tfrac34 T\right\|_{\rm op}\le\tfrac14,
+ \qquad 1-(4s^3-3s)^2=(1-s^2)(4s^2-1)^2\ge0\quad(0\le s\le1).
+\]
+Subtract $\tfrac34T_j$ in each centred term. Since
+$\|X\|_2^2/d=a-a^2/3+o(1)$ and similarly for $Y$, we obtain
+\begin{align}
+ M/d^4
+ &\ge ab-\tfrac34\sqrt{a(1-a/3)b(1-b/3)}-o(1)\notag\\
+ &=F(b)-o(1),\qquad F(b)=b-\tfrac14\sqrt{2b(3-b)} .
+ \label{eq:spectral}
+\end{align}
+Here $a=1-o(1)$. The errors are uniform in the edge and order, even
+for $b$ tending to zero, by uniform continuity on the unit square.
+
+\subsection*{Averaging at an atypical end}
+The function $F$ is convex on $[0,1]$, since the nonnegative square
+root of a nonnegative concave function is concave. It is increasing
+on $[1/2,1]$ since $F'(1/2)=1-1/\sqrt{10}>0$.
+With two typical ends, $b=1-o(1)$ in both orders. By
+\eqref{eq:cancel} and \eqref{eq:spectral} each such edge gives at
+least $(4F(1)-o(1))d^4=(2-o(1))d^4$ cycles.
+
+Fix now an atypical $y$ and a palette $P$. For $i\in P$ let $h_i$
+count exceptional edges of colour $i$ from $y$ to typical vertices.
+If $h=\sum_i h_i>0$, then $h\le (3/2+o(1))d$. For $\beta=i$ the set
+$W$ has size $d-h_i+O(D)$. Averaging $b$ over the $2h$ choices of
+edge and order gives
+\[
+ \overline b
+ =1-\frac{\sum_{c\in P} h_c(h-h_c)}{2hd}+o(1)
+ \ \ge\ 1-\frac{h}{3d}+o(1)\ \ge\ 1/2-o(1).
+\]
+Here $\sum_c h_c^2\ge h^2/3$. The tangent line at $1/2$ gives
+$\overline{F(b)}\ge F(1/2)+F'(1/2)(\overline b-1/2)\ge F(1/2)-o(1)$.
+Thus we obtain at least
+$(4F(1/2)-o(1))d^4=(2-\sqrt{5/2}-o(1))d^4$ cycles per edge on average in this group.
+All error terms are uniform in the group. Summing and using
+\eqref{eq:typical}, $E_2=o(E)$ and \eqref{eq:minexceptions},
+\begin{align*}
+ R(G)/d^4
+ &\ge 4F(1/2) E +4\big(F(1)-F(1/2)\big)E_0-o(E)\\
+ &\ge \big(4F(1/2)-o(1)\big)E+6\big(F(1)-F(1/2)\big)d\\
+ &\ge \big(6F(1)+12F(1/2)-o(1)\big)d
+   = \big(9-\tfrac32\sqrt{10}-o(1)\big)d .
+\end{align*}
+The coefficient of $E$ in the second line is eventually positive,
+so no prior upper bound of order $d$ on $E$ is needed.
+\end{proof}

@@ -1,0 +1,94 @@
+\subsection*{An explicit colouring and its exact census}\label{sec:uppercount}
+
+We use the cut and two exceptional matchings of \cite{CD}.
+The point here is the choice of the six individual colours. Write
+$d=2m$, and index each palette by $\mathbb Z/3\mathbb Z$. Take vertices
+$A_{i,r}$ and $B_{i,r}$ with $i\in\mathbb Z/3\mathbb Z$ and
+$0\le r<d$, and one more vertex $z$ on the $B$ side. Call $i$ the
+label. Away from $z$ the default colour for labels $i,j$ is $I_{i+j}$
+within a side and $J_{i+j}$ across. Make the following changes for
+all $i,r$, using only even $r$ in the second row.
+\[
+\begin{array}{lcc}
+\toprule
+\text{edge} & \text{default} & \text{assigned}\\
+\midrule
+ A_{i,r}B_{i+1,r}       & J_{2i+1}& I_{2i}\\
+ B_{i,r}B_{i,r+1}       & I_{2i}& J_{2i-1}\\
+ B_{i,r}B_{i+1,r}       & I_{2i+1}& I_{2i+2}\\
+ zA_{i,r}               & - & J_{2i+1}\\
+ zB_{i,r}               & - & I_{2i}\\
+\bottomrule
+\end{array}
+\]
+
+Before these edits every vertex other than $z$ is missing one edge
+of colour $I_{2i}$ relative to exact balance. At $A_{i,r}$ the first
+and fourth rows fill this deficit. At $B_{i,r}$ the first row replaces
+$J_{2i-1}$ by $I_{2i+1}$, the second replaces $I_{2i}$ by $J_{2i-1}$
+and the last adds $I_{2i}$. Its two incidences in the third row
+together replace $I_{2i+1}$ by $I_{2i}$. The vertex $z$ sees $d$
+edges of every colour since both index maps are permutations.
+
+\paragraph{The leading term by hand.}
+Every rainbow cycle uses an odd number of exceptions, since it
+uses three $J$-edges and crosses the cut an even number of times.
+The first two rows supply all $9d/2$ exceptions.
+Fix one of them with a prescribed orientation. Among the resulting
+six-cycles, only $O(d^3)$ contain $z$ or another edge of the first
+three rows. Indeed, one of the four free vertices is then fixed or
+has at most four choices given an adjacent vertex, since those
+three rows have combined maximum degree four.
+
+For any other rainbow cycle, write $c_0,c_1,\ldots,c_5$ for the
+colour indices in order, starting with the fixed edge. The sums of
+adjacent labels are $c_0+1,c_1,\ldots,c_5$. Their alternating sum
+vanishes, and $\sum c_i=0$ modulo three. Thus
+$2(c_0+c_2+c_4)+1=0$. Subtract $c_0$ from every colour index.
+Of the other five distinguishable colours, with indices $0,1,1,2,2$,
+we must choose a pair summing to one for positions 2 and 4.
+There are three choices, two orders for that pair and six for the
+rest. Any of the $36$ orders determines the sides and labels of the
+four free vertices successively, giving at most $d^4$ choices.
+This proves $r(d)\le 162d^5+O(d^4)$ without a finite computation.
+
+\paragraph{Exact count for every even $d$.}
+The number of rainbow six-cycles of this colouring is
+\begin{equation}\label{eq:census}
+ P(d)=162d^5-282d^4+222d^3-189d^2+66d .
+\end{equation}
+Here is why a short computation suffices to prove the identity.
+Group the vertices other than $z$ by the block number $\lfloor r/2\rfloor$.
+Each block contains the same twelve types, indexed by the side, label
+and parity of $r$. The colours within a block and from a block to $z$
+are independent of the block number. Between different blocks all
+edges have the default colour. Every exception lies within a block,
+so any rainbow six-cycle meets at most five blocks.
+
+Let $b_j$ count cycles using all of a specified set of $j$ blocks,
+no other blocks, and possibly $z$. This number depends only on $j$.
+Thus the count is $\sum_{j=1}^5 b_j\binom mj$, including at $m=0$
+where it is zero. Direct enumeration gives
+\[
+\begin{array}{c|rrrrrr}
+ m&0&1&2&3&4&5\\\hline
+ \text{cycles}&0&1824&105144&935784&4255440&13583760\\
+ b_m&0&1824&101496&625824&1135872&622080
+\end{array}
+\]
+The final row consists of the initial forward differences of the
+preceding row. Expanding at $m=d/2$ gives \eqref{eq:census},
+strictly less than $162d^5$ for $d\ge2$ by pairing the two negative
+terms with the next positive terms.
+
+For the first enumeration, \file{upper\_audit.cpp} fixes the least
+vertex of a cycle, grows a simple four-edge path without repeating
+a colour, then intersects two neighbourhoods for the last vertex in
+both orders of the remaining colours. This counts each cycle twice.
+Independently, \file{upper.py} fixes an unordered opposite pair and
+joins two simple three-edge paths with complementary colour sets.
+The path with $I_0$ is first. Discard intersections of their internal
+vertex pairs by inclusion--exclusion, subtracting for each shared
+vertex and adding back for two. Each cycle has three opposite pairs.
+Both programs check all colour degrees and give the same five counts.
+

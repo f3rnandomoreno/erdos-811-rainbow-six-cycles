@@ -1,0 +1,29 @@
+(6,) labelled first colours 43200 extensions 522
+(4, 2) labelled first colours 16200 extensions 528
+(3, 3) labelled first colours 7200 extensions 522
+(2, 2, 2) labelled first colours 1350 extensions 546
+Matrices tested 2118 labelled covered 35599500
+Endpoint pairs 1025112 strict 934038
+Integer inequalities verified.
+2 1824
+4 105144
+6 935784
+8 4255440
+10 13583760
+2 1824
+4 105144
+6 935784
+8 4255440
+10 13583760
+Forward differences at m=0: 0 1824 101496 625824 1135872 622080
+j=1, triples=286, coefficients in m-j=[3648, 11520, 9168, 0]
+j=2, triples=1728, coefficients in m-j=[161616, 195840, 60480, 0]
+j=3, triples=1728, coefficients in m-j=[427680, 324288, 62208, 0]
+Coefficients in d, degrees 0 to 6: 0 66 -189 222 -282 162 0
+K13, all and rainbow six-cycles: 102960 1824
+Final masks from unlabelled shapes: [0, 1, 36, 656, 5905]
+Square: 8 saturation cases and both joint classes checked.
+Two triangles: 86^2 labelled comparisons, same/opposite: 69 12
+Perfect matching: 76^2 labelled comparisons, action counts: [((0, 1, 2), 2), ((0, 2, 1), 4), ((1, 0, 2), 4), ((2, 1, 0), 4)]
+All 6 ordered products of distinct transpositions forbid reversal.
+Corollary 4: 96 splits, h=1..16, extra=0..5. Direct cycles for h=1.

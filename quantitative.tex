@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{183348}
+\definecolor{accent}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+pdftitle={Quantitative bounds for rainbow six-cycles},
+pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\X}{\mathbf x}
+\newcommand{\cb}{\mathbf c}
+\newcommand{\C}{\mathcal C}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\FS}{\mathcal S}
+\newcommand{\bit}[1]{\mathsf{#1}}
+\setlength{\parskip}{2.6pt plus 1.5pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.85em}
+\setcounter{secnumdepth}{1}
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{Erd\H{o}s 811 \quad / \quad Rainbow six-cycles}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\bfseries\color{accent} ERD\H OS PROBLEM 811 \quad / \quad REVISED QUANTITATIVE RESULT}\\[12pt]
+{\LARGE\bfseries\color{ink} Counting rainbow six-cycles}\\[9pt]
+{\large Fernando Moreno Ruiz}\\[3pt]
+{\small 21 December 2026 \quad $\cdot$ \quad Short version for independent review}
+\end{center}
+
+\section{Statement and dependence on prior work}
+A completely balanced six-colouring of $K_{6d+1}$ gives every vertex
+exactly $d$ edges of each of six colours. Let $R(G)$ be the number of
+simple six-cycles using all six colours, counted once by edge set,
+with no conditions on chords. Let $r(d)$ be the minimum over these
+colourings. The handshake lemma excludes odd $d$. Section~3 constructs
+an example for each positive even $d$.
+
+\begin{theorem}\label{thm:main}
+For even integers $d\ge 2$,
+\[
+ r(d)\le 162d^5-282d^4+222d^3-189d^2+66d<162d^5.
+\]
+Furthermore,
+\[
+ \liminf_{\substack{d\to\infty\\2\mid d}}\frac{r(d)}{d^5}
+ \ \ge\ 9-\tfrac32\sqrt{10}.
+\]
+\end{theorem}
+
+\paragraph{Scope.}
+This concerns the six-cycle case of
+\href{https://erdosproblemaday.com/problem/811}{Problem 811}.
+Fraser~\cite{Fraser} and the Lean development~\cite{Goldbach}
+already established existence for large orders. Summing Fraser's
+exceptional-edge count and using the construction of
+Codex and Davis~\cite{CD} already yields the order $d^5$.
+Our claims here concern the constants and the exact census of a
+particular colouring. The polynomial bounds the minimum from above.
+We do not know the minimum or the general classification.
+
+\paragraph{The sole stability input.}
+Fraser~\cite[Theorem~1.3]{Fraser} proves that for each $\zeta>0$
+there exist $\delta>0$ and $n_0$ such that a completely balanced
+six-colouring of $K_n$, $n\ge n_0$, with at most $\delta n^6$
+rainbow six-cycles admits a cut and a split of the colours into two
+triples, with at most $\zeta n^2$ exceptions as defined in Section~2.
+The choice of oriented or unoriented cycles only changes $\delta$.
+
+\begin{proof}[Deduction of the lower bound]
+If it failed, a sequence with $d\to\infty$ would have
+$R(G)/d^5\le 9-3\sqrt{10}/2-\epsilon$ for some fixed $\epsilon>0$.
+Then $R(G)=o(n^6)$, so the minimum exceptional fraction tends to zero
+by the preceding input applied at each fixed $\zeta$. This contradicts
+Lemma~\ref{lem:close}. Given Fraser's theorem, this deduction uses
+none of the finite certificates in the long version.
+\end{proof}
+
+The proof of the upper bound in Section~3 is independent of stability.
+Its leading coefficient follows by hand. The exact lower-order terms
+follow by enumeration at five positive values of $d$ and a degree
+bound. The long version, \file{rainbow.pdf}, also supplies a separate
+proof of the structure theorem, which is not needed here.
+\newpage
+\input{lower}
+\newpage
+\section{Upper bound}
+\input{upper}
+
+\paragraph{Scope of the checks.}
+Run \file{python3 -B upper.py} for the first five positive even
+degrees. The C++20 program \file{upper\_audit.cpp} gives the same
+counts. A third check, \file{alternate.py}, counts symbolically by
+alternating triples. The \file{audit\_lower.py} tests illustrate the
+spectral inequality on small matrices. See the repository for the
+commands and reference outputs.
+
+Fernando Moreno Ruiz requested and directed the project. OpenAI
+Codex and collaborating AI agents developed and wrote the arguments,
+implemented the checks and performed adversarial reviews.
+No human peer review or formal verification of these quantitative
+bounds is claimed.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\raggedright
+\bibitem{Fraser}
+S.~Fraser, \href{https://zenodo.org/records/24987537/files/rainbow-hexagons.pdf}{\emph{Every balanced 6-colouring of a large complete graph contains a rainbow hexagon}},
+8 December 2026, \href{https://doi.org/10.5281/zenodo.24987537}{Zenodo 24987537}.
+See also the \href{https://github.com/samsonmaximus/c6-proof}{Lean formalization and certificates}.
+
+\bibitem{Goldbach}
+\texttt{@woainiaki13} and contributors,
+\href{https://github.com/OurGoldbachProofs/erdos-811-rainbow-cycle}{\emph{Rainbow six-cycles}},
+OurGoldbachProofs, Lean 4.36.0,
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/10880}{merged 14 December 2026}.
+See the \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/555dbd733cae9d68b1e7a3f973b1db120729a4dd/lean/Conjectures/Erdos/P811V2.lean}{theorem statement}
+and \href{https://github.com/OurGoldbachProofs/erdos-811-rainbow-cycle/blob/main/Audit.lean}{axiom audit}.
+
+\bibitem{CD} OpenAI Codex and C.~Davis,
+\href{https://itsdavis.com/solved-conjectures/docs/research-results/erdos-tuza-rainbow-triangles/}{\emph{Density and symmetry for Erd\H{o}s--Tuza rainbow disjoint triangles}},
+section on exactly balanced colourings with few rainbow Eulerian subgraphs,
+\href{https://itsdavis.com/}{itsdavis.com} (2026).
+\end{thebibliography}
+\end{document}
